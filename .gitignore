@@ -1,0 +1,10 @@
+# Keep manuscripts and source documents outside the public website.
+*.pdf
+*.tex
+*.bib
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+# The system overview is rendered by browser elements.
+assets/img/figure1.png

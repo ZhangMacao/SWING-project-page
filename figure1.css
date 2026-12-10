@@ -1,0 +1,108 @@
+/* System diagram. The two plates distinguish training from inference. */
+#overview .wrap { max-width: 1480px; }
+#overview .overview { grid-template-columns: minmax(0,.94fr) minmax(0,1.26fr); gap: clamp(30px,3.4vw,58px); }
+.system-figure { min-width: 0; container: system-diagram / inline-size; scroll-margin-top: 80px; }
+.sf-sheet { --sf-padding: clamp(16px,3.4cqw,32px); overflow: hidden; border: 1px solid #b9c8cd; border-radius: 9px; background: #fbfaf6; color: #1b3040; box-shadow: 0 20px 50px -36px #24354c78; }
+.sf-heading { display: flex; align-items: baseline; gap: 14px; padding: 14px var(--sf-padding); border-bottom: 1px solid #d7dddc; }
+.sf-number, .sf-monogram, .sf-sheet small, .sf-key, .sf-transport, .sf-feedback { font-family: var(--mono); font-weight: 400; }
+.sf-number { font-size: 11px; color: #315c86; white-space: nowrap; }
+.sf-heading h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px,4.2cqw,33px); line-height: 1.1; }
+.sf-monogram { margin-left: auto; font-size: 10px; letter-spacing: .16em; color: #587183; }
+.sf-filter, .sf-stream { padding: 18px var(--sf-padding); }
+.sf-sheet h4 { margin: 0; display: flex; align-items: baseline; gap: 11px; font-size: clamp(18px,3cqw,24px); line-height: 1.2; font-weight: 500; letter-spacing: -.035em; }
+.sf-sheet h4 i { color: #2366a6; font: italic 1.08em var(--serif); }
+.sf-sheet h4 i::after { content: '.'; }
+.sf-pipeline { list-style: none; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin: 12px 0 0; padding: 0; }
+.sf-pipeline li { position: relative; min-width: 0; }
+.sf-pipeline li + li::before { content: '→'; position: absolute; left: -17px; top: 25px; color: #7290a5; }
+.sf-art { display: grid; align-items: center; position: relative; width: 88%; max-width: 135px; height: clamp(57px,10cqw,78px); margin-bottom: 5px; }
+.sf-art svg { width: 100%; height: 100%; }
+.sf-sheet strong { display: block; font-size: clamp(13px,2.1cqw,16px); font-weight: 550; line-height: 1.25; letter-spacing: -.018em; }
+.sf-sheet small { display: block; margin-top: 4px; color: #4d6271; font-size: clamp(10px,1.45cqw,12px); line-height: 1.4; }
+.sf-robot-still, .sf-dancer { display: block; aspect-ratio: 224/300; background: url("assets/figure1/g1-motion.webp") no-repeat; background-size: 800% 500%; }
+.sf-robot-still { position: absolute; top: 2%; left: 18%; height: 96%; width: auto; background-position: 57.142857% 25%; }
+.sf-orbit { position: absolute; width: 77%; height: 72%; left: 1%; top: 17%; border: 1px dashed #9ab2bb; border-radius: 50%; transform: rotate(-19deg) scaleY(.65); }
+.sf-stream { position: relative; padding-top: 21px; background: #152a3b; color: #f0f6fa; }
+.sf-stream h4 i { color: #a5d0ee; }
+.sf-stage { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(105px,1fr); gap: 12px; align-items: stretch; margin: 12px 0 15px; }
+.sf-signals { padding-top: 6px; z-index: 1; }
+.sf-signal-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+.sf-stream small { color: #b5cad7; }
+.sf-wave, .sf-queue { display: block; width: 100%; }
+.sf-wave { height: 28px; margin: 4px 0 14px; }
+.sf-queue { height: clamp(48px,9cqw,70px); margin: 8px 0 6px; border-block: 1px solid #3b5061; }
+.sf-queue path[class] { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.sf-old-trace { stroke: #b1bfca; stroke-width: 1.4; stroke-dasharray: 3 4; }
+.sf-new-trace { stroke: #79bcff; stroke-width: 2.4; }
+.sf-frozen-trace { stroke: #efc98d; stroke-width: 2.6; }
+.sf-key { display: flex; gap: 12px; flex-wrap: wrap; font-size: 10px; color: #d7e4ec; }
+.sf-key span::before { display: inline-block; content: ''; width: 12px; border-top: 2px solid #efc98d; vertical-align: middle; margin-right: 4px; }
+.sf-key span:nth-child(2)::before { border-color: #b1bfca; border-top-style: dashed; }
+.sf-key span:nth-child(3)::before { border-color: #79bcff; }
+.sf-output { display: grid; place-items: center; position: relative; isolation: isolate; min-width: 0; background: radial-gradient(ellipse at 50% 48%,#35556b88 0%,transparent 69%); }
+.sf-dancer { position: absolute; height: calc(100% - 14px); top: 0; max-width: 100%; background-position: 0 0; }
+.sf-floor { position: absolute; width: 82%; height: 20%; bottom: 10px; border: 1px solid #67809180; border-radius: 50%; background: repeating-radial-gradient(ellipse closest-side at center,transparent 0 32%,#5f809052 33% 34%,transparent 35% 50%); }
+.sf-output small { position: absolute; bottom: -5px; color: #d9e5ec; }
+.sf-model { display: grid; grid-template-columns: 1fr auto 1.1fr auto 1fr; gap: 9px; align-items: center; border-top: 1px solid #3b5262; padding-top: 13px; }
+.sf-model > div { position: relative; min-width: 0; }
+.sf-model b { color: #87a8be; font-weight: normal; }
+.sf-model strong { font-size: clamp(13px,2cqw,15px); }
+.sf-model .sf-poses { display: none; }
+.sf-feedback { display: flex; align-items: center; gap: 7px; margin-top: 10px; color: #a4cbef; font-size: 11px; }
+.sf-feedback span { font-size: 17px; line-height: 1; }
+.sf-transport { display: flex; gap: 12px; padding: 8px var(--sf-padding); align-items: center; border-top: 1px solid #ccd4d4; color: #314c63; font-size: 11px; }
+.sf-transport[hidden] { display: none; }
+.sf-transport label { white-space: nowrap; }
+.sf-transport output { color: #195a9a; }
+.sf-transport button { display: grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border-radius: 50%; }
+.sf-play { background: #1e4463; color: #fff; }
+.sf-next { border: 1px solid #adbcc6; color: #244b6c; }
+.sf-transport svg { width: 16px; height: 16px; fill: currentColor; }
+.sf-transport input { --progress: 0%; appearance: none; flex: 1; margin: 0; min-width: 0; height: 28px; background: transparent; cursor: pointer; }
+.sf-transport input::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(to right,#306595 var(--progress),#cdd9df var(--progress)); }
+.sf-transport input::-webkit-slider-thumb { appearance: none; width: 12px; height: 12px; margin-top: -4.5px; border: 2px solid #edf3f5; border-radius: 50%; background: #275d87; box-shadow: 0 0 0 1px #275d87; }
+.sf-transport input::-moz-range-track { height: 3px; background: #cdd9df; }
+.sf-transport input::-moz-range-progress { height: 3px; background: #306595; }
+.sf-transport input::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #275d87; border: 2px solid #edf3f5; }
+.sf-transport :focus-visible { outline: 2px solid #2674b4; outline-offset: 3px; }
+.sf-transport button:hover { filter: brightness(1.18); }
+.system-figure figcaption { margin: 12px 2px 0; color: #53554e; font-size: 13px; line-height: 1.5; max-width: 85ch; }
+@container system-diagram (min-width: 660px) {
+  .sf-model > div:first-child { padding-left: 52px; }
+  .sf-model .sf-poses { display: block; position: absolute; left: 0; width: 46px; height: 38px; top: 50%; transform: translateY(-50%); }
+}
+@media (min-width: 981px) {
+  #overview .overview { align-items: stretch; }
+  .overview__text, .system-figure, .sf-sheet, .sf-stream, .sf-signals {
+    display: flex;
+    flex-direction: column;
+  }
+  #overview .overview__text { min-width: 0; max-width: none; }
+  #overview .deployment { margin-top: auto; }
+  .sf-filter { padding-block: clamp(20px,3.5cqw,30px); }
+  .sf-art { height: clamp(66px,13cqw,96px); }
+  .sf-sheet, .sf-stream, .sf-stage { flex: 1 0 auto; }
+  .sf-wave { flex-grow: 1; }
+  .sf-queue { flex-grow: 2; }
+  .sf-output { container-type: size; }
+  .sf-dancer { top: auto; bottom: 12px; width: min(100cqw,calc((100cqh - 14px) * .74667)); height: auto; }
+}
+@media (max-width: 980px) {
+  #overview .overview { grid-template-columns: 1fr; }
+  #overview .overview__text { max-width: 74ch; }
+}
+@container system-diagram (max-width: 460px) {
+  .sf-heading { gap: 10px; }
+  .sf-pipeline { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 12px; }
+  .sf-pipeline li:nth-child(3)::before { content: none; }
+  .sf-art { height: 53px; }
+  .sf-stage { grid-template-columns: minmax(0,1.7fr) minmax(72px,.9fr); gap: 6px; }
+  .sf-output { align-self: center; height: 132px; }
+  .sf-dancer { width: min(100%,88px); height: auto; top: auto; bottom: 11px; }
+  .sf-key { gap: 5px; font-size: 9px; }
+  .sf-key span::before { width: 7px; }
+  .sf-model { align-items: start; gap: 4px; }
+  .sf-model strong { font-size: 12px; }
+  .sf-sheet small { font-size: 10px; }
+  .sf-transport { gap: 8px; }
+}

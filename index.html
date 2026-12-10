@@ -1,0 +1,281 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SWING — Streaming Humanoid Dance</title>
+<meta name="description" content="SWING couples simulation-guided motion selection with incremental replanning for humanoid dance generated from streaming music." />
+<meta name="theme-color" content="#080b10" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:title" content="SWING — Streaming Humanoid Dance" />
+<meta property="og:description" content="Simulation-guided motion selection and incremental replanning for humanoid dance from streaming music." />
+<meta property="og:url" content="https://zhangmacao.github.io/SWING-project-page/" />
+<meta property="og:image" content="https://zhangmacao.github.io/SWING-project-page/assets/img/hero_poster.jpg" />
+<link rel="canonical" href="https://zhangmacao.github.io/SWING-project-page/" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="figure1.css" />
+<link rel="stylesheet" href="deployment.css" />
+</head>
+<body>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#film">Film</a>
+    <a href="#dances">Dances</a>
+  </nav>
+  <a class="nav__cta" href="https://github.com/ZhangMacao/SWING-project-page" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  <button class="nav__menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="SWING overview">
+    <video class="hero__video" src="assets/video/hero.mp4" poster="assets/img/hero_poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A G1 humanoid robot dancing outdoors"></video>
+    <div class="hero__veil"></div>
+    <div class="hero__copy">
+      <h1 class="hero__title">SWING</h1>
+      <p class="hero__dek"><span class="blue">S</span>imulation-Guided Motion Selection <span class="blue">w</span>ith <span class="blue">In</span>cremental Replanning for Humanoid Dance <span class="blue">G</span>eneration from Streaming Music</p>
+    </div>
+    <button class="hero__sound" id="heroSound" type="button" aria-label="Play soundtrack" title="Play soundtrack" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+    </button>
+  </section>
+
+  <section class="section section--paper" id="overview">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="kicker"><span>01</span> Abstract</p>
+        <h2>Motion that arrives<br><em>before the music does.</em></h2>
+      </div>
+
+      <div class="overview">
+        <div class="overview__text reveal">
+          <p class="lead">Streaming humanoid dance requires a future reference before the music has fully arrived. SWING couples a <strong>revisable motion generator</strong> with a <strong>model-as-judge</strong> training pipeline.</p>
+          <p>A pretrained whole-body tracker replays human demonstrations through G1 simulation and removes the windows that cause repeatable execution failures. The generator then predicts a two-second future window and treats the accepted plan as recurrent state: imminent frames are frozen, while the rest can be revised every four frames.</p>
+          <p>On FineDance, revision lowers kinetic and geometric Fréchet distance from <strong>35.90 / 46.44</strong> to <strong>20.12 / 28.96</strong> at fixed weights. Removing <strong>0.80%</strong> of training windows cuts falls from <strong>67 to 29</strong> across 104 paired G1 simulations, and from <strong>41 to 10</strong> on twelve unseen songs.</p>
+          <figure id="deployment" class="deployment" aria-labelledby="dep-title" data-link="wifi">
+            <header class="dep-heading">
+              <h3 id="dep-title">From sound to motion</h3>
+              <div class="dep-links" role="group" aria-label="Deployment link" hidden>
+                <button type="button" data-link="wifi" aria-pressed="true">Wi-Fi</button>
+                <button type="button" data-link="ethernet" aria-pressed="false">Ethernet</button>
+              </div>
+            </header>
+            <ol class="dep-chain" aria-label="Streaming deployment path">
+              <li>
+                <svg viewBox="0 0 84 64" aria-hidden="true">
+                  <path fill="#d4e2e6" d="m10 13 10-5 22 4-9 5z"/><path fill="#7993a2" d="m33 17 9-5v36l-9 7z"/>
+                  <path fill="#ecf1ee" d="m10 13 23 4v38l-23-5z"/>
+                  <ellipse cx="21" cy="36" rx="7.6" ry="9" fill="#9bb6c0"/><ellipse cx="21" cy="36" rx="3.2" ry="4" fill="#31556a"/>
+                  <circle cx="21" cy="23" r="2.1" fill="#31556a"/>
+                  <path class="dep-audio" d="M45 21q7 5 0 12m5-16q12 9 0 20" fill="none"/>
+                  <g transform="translate(61 32) rotate(16)"><rect width="7" height="12" rx="3.5" fill="#dce8e8"/><path d="M-3 7v2a6.5 6.5 0 0 0 13 0V7M3.5 16v5m-4 0h8"/></g>
+                </svg>
+                <span>Room audio</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 84 64" aria-hidden="true">
+                  <path fill="#d4e2e6" d="m9 22 12-8 50 9-12 8z"/><path fill="#8ba2af" d="m59 31 12-8v18l-12 8z"/>
+                  <path fill="#e8efed" d="m9 22 50 9v18l-50-9z"/><path d="m17 16 47 9m-40-11 40 7" stroke="#809aa7"/>
+                  <g transform="matrix(1 .18 0 1 0 0)" fill="#b1c9d1"><circle cx="24" cy="28" r="7"/><circle cx="45" cy="28" r="7"/></g>
+                  <path d="m19 31 4 2 3-5m2 7-4-2-2 5m18-3 4 2 3-5m2 7-4-2-2 5" fill="none"/>
+                  <path d="m15 42 32 6" stroke="#b58e50" stroke-width="3"/><path d="m7 18-2-1v27l4 1" fill="none"/>
+                </svg>
+                <span>GPU inference</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 84 64" aria-hidden="true">
+                  <g class="dep-wifi"><path d="M29 27q13-12 26 0m-21 4q8-8 16 0m-11 4q3-3 6 0" fill="none" stroke="#277da4" stroke-width="2"/>
+                    <path fill="#d4e2e6" d="m19 43 12-7 32 5-12 8z"/><path fill="#b5cbd2" d="m19 43 32 6v5l-32-6z"/><path fill="#849eab" d="m51 49 12-8v5l-12 8z"/>
+                    <path d="M25 42V29m32 12V29"/><circle cx="26" cy="47" r="1" fill="#24617b"/></g>
+                  <g class="dep-ethernet"><path d="M8 46c19 10 12-10 25-12" stroke-width="3" fill="none"/><path fill="#aac2ca" d="m29 30 10-5 7 14-11 5z"/>
+                    <path fill="#e6eeeb" d="m37 25 15-8 9 3 5 12-20 10z"/><path d="m43 25 12-6m-9 9 13-6m-11 9 12-6m-10 9 12-6" stroke="#a77d42"/></g>
+                </svg>
+                <span class="dep-link-name">Wi-Fi</span>
+              </li>
+              <li>
+                <div class="dep-robot-art" aria-hidden="true"><i></i><b></b></div>
+                <span>G1 execution</span>
+              </li>
+            </ol>
+            <div class="dep-timing">
+              <div class="dep-time-head"><label for="dep-delay">Example end-to-end delay</label><output for="dep-delay">300 ms</output></div>
+              <input id="dep-delay" type="range" min="0" max="60" step="1" value="9" aria-describedby="dep-caption" disabled />
+              <div class="dep-axis"><span>0 s</span><span>2 s · queue horizon</span></div>
+            </div>
+            <div class="dep-comparison" role="group" aria-label="Timing of a single beat, with and without prediction">
+              <div class="dep-row-label">Music beat</div><div class="dep-lane dep-beat" aria-hidden="true"><b></b></div><span class="dep-reading">Beat time</span>
+              <div class="dep-row-label">G1 · current pose</div><div class="dep-lane dep-lag" aria-hidden="true"><i></i><b></b></div><span class="dep-reading dep-lag-value">300 ms late</span>
+              <div class="dep-row-label">G1 · future pose</div><div class="dep-lane dep-future" aria-hidden="true"><b></b></div><span class="dep-reading dep-lead-value">9-frame lead</span>
+            </div>
+            <figcaption id="dep-caption">Inference, transport and tracking put the current pose behind the beat. SWING predicts <strong>9 frames ahead</strong> so G1 can execute the pose due when the beat arrives.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="system-figure" id="figure-1" aria-labelledby="figure-1-title" aria-describedby="figure-1-caption">
+          <div class="sf-sheet">
+            <header class="sf-heading">
+              <span class="sf-number">Fig. 01</span>
+              <h3 id="figure-1-title">System overview</h3>
+              <span class="sf-monogram" aria-hidden="true">SWING</span>
+            </header>
+            <section class="sf-filter" aria-labelledby="sf-filter-title">
+              <h4 id="sf-filter-title"><i>a</i>Model-as-judge filtering</h4>
+              <ol class="sf-pipeline">
+                <li><div class="sf-art"><svg class="sf-poses" data-pose="dataset" viewBox="0 0 150 110" aria-hidden="true"></svg></div>
+                  <strong>Demonstrations</strong><small>Human motion</small></li>
+                <li><div class="sf-art sf-tracker"><span class="sf-orbit"></span><span class="sf-robot-still"></span></div>
+                  <strong>G1 tracking</strong><small>Replay in simulation</small></li>
+                <li><div class="sf-art"><svg data-pattern="screen" viewBox="0 0 132 72" aria-hidden="true"></svg></div>
+                  <strong>Local selection</strong><small>0.80% excluded</small></li>
+                <li><div class="sf-art"><svg data-pattern="pool" viewBox="0 0 132 72" aria-hidden="true"></svg></div>
+                  <strong>Training pool</strong><small>Same-song replacement</small></li>
+              </ol>
+            </section>
+            <section class="sf-stream" aria-labelledby="sf-stream-title">
+              <h4 id="sf-stream-title"><i>b</i>Streaming generation</h4>
+              <div class="sf-stage">
+                <div class="sf-signals">
+                  <div class="sf-signal-heading"><strong>Heard music</strong><small>6 s history</small></div>
+                  <svg class="sf-wave" viewBox="0 0 380 38" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 19H380" stroke="#56718a"/><path class="sf-waveform" fill="#a9d8ef"/>
+                    <path d="M379 1V37" stroke="#bde7fc"/>
+                  </svg>
+                  <div class="sf-signal-heading"><strong>Future queue</strong><small>2 s ahead</small></div>
+                  <svg class="sf-queue" viewBox="0 0 380 72" preserveAspectRatio="none" role="img" aria-label="Previous and revised motion share an eight-frame frozen prefix and diverge in the editable suffix.">
+                    <defs><pattern id="sf-grid" width="38" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0H38" fill="none" stroke="#36485b" stroke-width=".8"/></pattern></defs>
+                    <rect width="380" height="72" fill="url(#sf-grid)"/><rect width="50.67" height="72" fill="#d9b376" opacity=".14"/>
+                    <path class="sf-old-trace"/><path class="sf-new-trace"/><path class="sf-frozen-trace"/>
+                    <path d="M50.67 0V72" stroke="#d9b376" stroke-dasharray="2 4" stroke-width="1"/>
+                  </svg>
+                  <div class="sf-key"><span>Frozen</span><span>Previous</span><span>Revised</span></div>
+                </div>
+                <div class="sf-output" role="img" aria-label="Recorded G1 dance motion">
+                  <div class="sf-floor" aria-hidden="true"></div><div class="sf-dancer"></div>
+                  <small>G1 motion</small>
+                </div>
+              </div>
+              <div class="sf-model">
+                <div><strong>Motion history</strong><small>1 s · own motion</small><svg class="sf-poses" data-pose="history" viewBox="0 0 150 110" aria-hidden="true"></svg></div>
+                <b aria-hidden="true">→</b><div><strong>Queue-conditioned flow</strong><small>BiMamba × 8 · FiLM</small></div>
+                <b aria-hidden="true">→</b><div><strong>151-D motion</strong><small>4 flow evaluations</small></div>
+              </div>
+              <div class="sf-feedback"><span aria-hidden="true">↵</span> Accepted plan feeds the next update</div>
+            </section>
+            <div class="sf-transport" aria-label="Diagram playback" hidden>
+              <button class="sf-play" type="button" aria-label="Play animation"><svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg></button>
+              <label for="sf-round">Replan <output for="sf-round">01</output></label>
+              <input type="range" id="sf-round" min="1" max="24" value="1" step="1" aria-label="Replanning round"/>
+              <button class="sf-next" type="button" aria-label="Next replanning round" title="Next replanning round"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 5 6 5-6 5zM14 5h1.5v10H14z"/></svg></button>
+            </div>
+          </div>
+          <figcaption id="figure-1-caption">Every four frames, 35-D music features, genre and motion history guide the next plan. Its first eight frames stay fixed while the rest can change. Curves illustrate revision. G1 poses come from a recorded rollout.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="film" id="film">
+    <div class="film__head wrap reveal">
+      <p class="kicker"><span>02</span> The film</p>
+      <h2>Thirteen songs.<br><em>Seven continuous minutes.</em></h2>
+    </div>
+    <div class="film__stage reveal">
+      <video id="filmVideo" class="film__video" poster="assets/img/medley_poster.jpg" preload="none" playsinline data-src="assets/video/medley.mp4" aria-label="SWING medley: thirteen songs performed by a physical G1"></video>
+      <button class="playbtn" id="filmPlay" aria-label="Play the medley film">
+        <svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" fill="none" stroke="currentColor" stroke-width="1"/><path d="M27 21.5 48 34 27 46.5Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="section section--dances" id="dances">
+    <div class="wrap">
+      <div class="section__head section__head--split reveal">
+        <div>
+          <p class="kicker"><span>03</span> Performances</p>
+          <h2>Five performances.<br><em>Same policy.</em></h2>
+        </div>
+        <p class="section__intro">Each clip is a different song, a different stage, and the same streaming interface. Sound on.</p>
+      </div>
+
+      <div class="dances">
+        <article class="dance dance--wide reveal" data-video="assets/video/01.mp4" data-title="Love Options" data-artist="BESTie">
+          <div class="dance__media"><img src="assets/img/01_poster.jpg" alt="Physical G1 performing Love Options by BESTie." loading="lazy" /><span class="dance__play" aria-hidden="true">▶</span></div>
+          <div class="dance__meta"><span class="dance__idx">01</span><div><h3>Love Options</h3><p>BESTie · 연애의 조건</p></div><span class="dance__tag">Physical G1</span></div>
+        </article>
+
+        <article class="dance reveal" data-video="assets/video/02.mp4" data-title="Blinding Lights" data-artist="The Weeknd">
+          <div class="dance__media"><img src="assets/img/02_poster.jpg" alt="Physical G1 performing Blinding Lights by The Weeknd." loading="lazy" /><span class="dance__play" aria-hidden="true">▶</span></div>
+          <div class="dance__meta"><span class="dance__idx">02</span><div><h3>Blinding Lights</h3><p>The Weeknd</p></div><span class="dance__tag">Physical G1</span></div>
+        </article>
+
+        <article class="dance reveal" data-video="assets/video/03.mp4" data-title="Hana no Tō" data-artist="Sayuri">
+          <div class="dance__media"><img src="assets/img/03_poster.jpg" alt="Physical G1 performing Hana no Tō by Sayuri." loading="lazy" /><span class="dance__play" aria-hidden="true">▶</span></div>
+          <div class="dance__meta"><span class="dance__idx">03</span><div><h3>Hana no Tō</h3><p>Sayuri · 花の塔</p></div><span class="dance__tag">Physical G1</span></div>
+        </article>
+
+        <article class="dance reveal" data-video="assets/video/04.mp4" data-title="Friends' Wine" data-artist="Li Xiaojie & Yusa">
+          <div class="dance__media"><img src="assets/img/04_poster.jpg" alt="Physical G1 performing Friends' Wine." loading="lazy" /><span class="dance__play" aria-hidden="true">▶</span></div>
+          <div class="dance__meta"><span class="dance__idx">04</span><div><h3>Friends' Wine</h3><p>Li Xiaojie & Yusa · 朋友的酒</p></div><span class="dance__tag">Physical G1</span></div>
+        </article>
+
+        <article class="dance reveal" data-video="assets/video/05.mp4" data-title="Rain Love" data-artist="Rainie Yang">
+          <div class="dance__media"><img src="assets/img/05_poster.jpg" alt="Physical G1 performing Rain Love by Rainie Yang." loading="lazy" /><span class="dance__play" aria-hidden="true">▶</span></div>
+          <div class="dance__meta"><span class="dance__idx">05</span><div><h3>Rain Love</h3><p>Rainie Yang · 雨爱</p></div><span class="dance__tag">Physical G1</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="brand brand--footer" href="#top"><span>SWING</span></a>
+    <p>Streaming humanoid dance · Project page</p>
+    <div class="footer__links">
+      <a href="https://github.com/ZhangMacao/SWING-project-page" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">Top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close video">×</button>
+  <div class="lightbox__inner">
+    <video id="lightboxVideo" controls playsinline preload="none"></video>
+    <p id="lightboxCaption"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="assets/figure1/poses.js"></script>
+<script src="figure1.js"></script>
+<script src="deployment.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

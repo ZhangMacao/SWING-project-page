@@ -361,6 +361,14 @@ body.menu-open{overflow:hidden}
 .hero__sound svg{width:18px;height:18px}
 .hero__sound[hidden]{display:none}
 
+/* Match the local 125% presentation on WQHD desktop viewports. */
+@media (min-width:2200px){
+  html{zoom:1.25}
+  .hero{min-height:80svh}
+  .hero__copy{padding-bottom:clamp(5rem,8.8vh,8rem)}
+  .lightbox video{max-height:62.4vh}
+}
+
 
 
 

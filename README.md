@@ -24,8 +24,8 @@ Open http://127.0.0.1:8123. This is a static website with no build step.
 The soundtrack starts after a browser allows playback. The opening video's
 speaker button provides a manual control. The continuous film preloads its
 metadata and starts buffering when nearby, while the five clips load on demand.
-The opening and continuous videos use compressed, fast-start H.264/AAC MP4
-versions. The original videos are retained alongside the web versions.
+The opening video uses the original 1080p file. The continuous film uses a
+compressed, fast-start H.264/AAC MP4 version, with its original retained.
 
 ## Updating the website
 

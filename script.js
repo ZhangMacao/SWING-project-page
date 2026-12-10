@@ -50,23 +50,56 @@ sectionIds.forEach(id => {
 const film = document.getElementById('filmVideo');
 const filmPlay = document.getElementById('filmPlay');
 const filmStage = document.querySelector('.film__stage');
+const filmStatus = document.getElementById('filmStatus');
+let filmRequested = false;
+
+const showFilmStatus = (message) => {
+  filmStatus.textContent = message;
+  filmStatus.hidden = !message;
+};
 
 const loadFilm = async () => {
-  if (!film.src) {
-    film.src = film.dataset.src;
-    film.load();
+  filmRequested = true;
+  filmStage.classList.add('is-starting');
+  showFilmStatus('Loading video…');
+  if (film.error) film.load();
+  document.querySelector('.hero__video')?.pause();
+  try {
+    await film.play();
+  } catch (error) {
+    filmStage.classList.remove('is-starting');
+    if (error.name !== 'AbortError') showFilmStatus('Unable to start. Press play to retry.');
   }
-  try { await film.play(); } catch (e) { /* user can press native controls */ }
-  film.setAttribute('controls', 'controls');
 };
 
 filmPlay?.addEventListener('click', loadFilm);
 film?.addEventListener('playing', () => {
+  filmRequested = true;
+  filmStage.classList.remove('is-starting');
   filmStage.classList.add('is-playing');
+  showFilmStatus('');
+});
+film?.addEventListener('waiting', () => {
+  if (filmRequested) showFilmStatus('Buffering…');
+});
+film?.addEventListener('canplay', () => showFilmStatus(''));
+film?.addEventListener('error', () => {
+  filmStage.classList.remove('is-starting', 'is-playing');
+  showFilmStatus('Video could not load. Press play to retry.');
 });
 film?.addEventListener('pause', () => {
-  if (film.ended) filmStage.classList.remove('is-playing');
+  filmStage.classList.remove('is-starting');
+  showFilmStatus('');
 });
+film?.addEventListener('ended', () => filmStage.classList.remove('is-playing'));
+
+// Buffer the next film while the reader is in the overview.
+const filmPreparation = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting || navigator.connection?.saveData) return;
+  film.preload = 'auto';
+  filmPreparation.disconnect();
+});
+if (film) filmPreparation.observe(document.querySelector('.overview'));
 
 const lightbox = document.getElementById('lightbox');
 const lightboxVideo = document.getElementById('lightboxVideo');
@@ -124,7 +157,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Hero footage carries the only soundtrack on the page. Browsers block
+// Hero footage carries the opening soundtrack. Browsers block
 // unmuted autoplay, so try once, then unmute on the first real interaction.
 const heroVideo = document.querySelector('.hero__video');
 const hero = document.querySelector('.hero');
@@ -134,7 +167,7 @@ if (heroVideo && hero) {
   heroVideo.volume = 0.55;
 
   const soundOn = () => {
-    if (reduceMotion.matches) return;
+    if (reduceMotion.matches || hero.getBoundingClientRect().bottom <= 0) return;
     heroVideo.muted = false;
     heroVideo.volume = 0.55;
     heroVideo.play().then(() => {

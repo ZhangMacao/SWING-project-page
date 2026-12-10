@@ -22,7 +22,10 @@ Open http://127.0.0.1:8123. This is a static website with no build step.
 - A continuous performance film and five individual dance clips.
 
 The soundtrack starts after a browser allows playback. The opening video's
-speaker button provides a manual control. Longer videos load when selected.
+speaker button provides a manual control. The continuous film preloads its
+metadata and starts buffering when nearby, while the five clips load on demand.
+The opening and continuous videos use compressed, fast-start H.264/AAC MP4
+versions. The original videos are retained alongside the web versions.
 
 ## Updating the website
 
